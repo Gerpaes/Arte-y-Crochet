@@ -34,7 +34,9 @@ services:
       - ./themes/child_hummingbird:/var/www/html/themes/child_hummingbird
       - ./modules/monitoringimage:/var/www/html/modules/monitoringimage
     networks:
-      - proxy
+      proxy:
+        aliases:
+          - prestashop.local
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     container_name: phpmyadmin
