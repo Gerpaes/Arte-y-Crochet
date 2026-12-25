@@ -6,6 +6,8 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+require_once __DIR__ . '/classes/AvisoPedido.php';
+
 /**
  * Pago a convenir: registra el pedido sin cobrar. La tienda contacta después con el cliente.
  */
@@ -17,7 +19,7 @@ class PagoAcordado extends PaymentModule
     {
         $this->name = 'pagoacordado';
         $this->tab = 'payments_gateways';
-        $this->version = '0.1.0';
+        $this->version = '0.2.0';
         $this->author = 'Gerson Paredes';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => '9.99.99'];
@@ -33,8 +35,72 @@ class PagoAcordado extends PaymentModule
     public function install(): bool
     {
         return parent::install()
-            && $this->registerHook(['paymentOptions', 'displayPaymentReturn'])
-            && $this->crearEstadoPedido();
+            && $this->registerHook(['paymentOptions', 'displayPaymentReturn', 'actionValidateOrder'])
+            && $this->crearEstadoPedido()
+            && AvisoPedido::crearTabla();
+    }
+
+    /** Página de configuración: a dónde y con qué secreto se avisa. */
+    public function getContent(): string
+    {
+        $aviso = '';
+        if (Tools::isSubmit('guardarPagoAcordado')) {
+            $url = trim((string) Tools::getValue(AvisoPedido::CONFIG_URL));
+            $secreto = trim((string) Tools::getValue(AvisoPedido::CONFIG_SECRETO));
+
+            if (!filter_var($url, FILTER_VALIDATE_URL)) {
+                $aviso = $this->displayError('La URL no es válida.');
+            } else {
+                Configuration::updateValue(AvisoPedido::CONFIG_URL, $url);
+                if ($secreto !== '') {
+                    Configuration::updateValue(AvisoPedido::CONFIG_SECRETO, $secreto);
+                }
+                $aviso = $this->displayConfirmation('Configuración guardada.');
+            }
+        }
+
+        $formulario = new HelperForm();
+        $formulario->module = $this;
+        $formulario->name_controller = $this->name;
+        $formulario->token = Tools::getAdminTokenLite('AdminModules');
+        $formulario->currentIndex = AdminController::$currentIndex . '&configure=' . $this->name;
+        $formulario->default_form_language = (int) Configuration::get('PS_LANG_DEFAULT');
+        $formulario->submit_action = 'guardarPagoAcordado';
+        $formulario->fields_value = [
+            AvisoPedido::CONFIG_URL => Configuration::get(AvisoPedido::CONFIG_URL) ?: 'http://n8n:5678/webhook/pedido-nuevo',
+            AvisoPedido::CONFIG_SECRETO => '',
+        ];
+
+        return $aviso . $formulario->generateForm([['form' => [
+            'legend' => ['title' => 'Aviso de pedidos por Telegram (n8n)'],
+            'input' => [
+                ['type' => 'text', 'label' => 'URL del webhook', 'name' => AvisoPedido::CONFIG_URL, 'required' => true],
+                ['type' => 'password', 'label' => 'Secreto', 'name' => AvisoPedido::CONFIG_SECRETO, 'desc' => 'Déjalo vacío para conservar el actual.'],
+            ],
+            'submit' => ['title' => 'Guardar'],
+        ]]]);
+    }
+
+    /** El aviso es secundario: si falla, el pedido sigue adelante. */
+    public function hookActionValidateOrder(array $params): void
+    {
+        $pedido = $params['order'] ?? null;
+        if (!Validate::isLoadedObject($pedido) || $pedido->module !== $this->name) {
+            return;
+        }
+
+        try {
+            $this->desactivarPiezasUnicasAgotadas($pedido);
+        } catch (Throwable $error) {
+            PrestaShopLogger::addLog('pagoacordado: ' . $error->getMessage(), 3);
+        }
+
+        try {
+            AvisoPedido::registrar((int) $pedido->id);
+            AvisoPedido::enviar($pedido);
+        } catch (Throwable $error) {
+            PrestaShopLogger::addLog('pagoacordado: ' . $error->getMessage(), 3);
+        }
     }
 
     public function hookPaymentOptions(array $params): array
@@ -67,6 +133,23 @@ class PagoAcordado extends PaymentModule
         ]);
 
         return $this->fetch('module:pagoacordado/views/templates/hook/payment_return.tpl');
+    }
+
+    /** Pieza única = out_of_stock 0 (denegar pedidos sin stock). Misma regla que el bot. */
+    private function desactivarPiezasUnicasAgotadas(Order $pedido): void
+    {
+        foreach ($pedido->getProducts() as $linea) {
+            $idProducto = (int) $linea['product_id'];
+            $esUnica = (int) StockAvailable::outOfStock($idProducto) === 0;
+            $agotado = StockAvailable::getQuantityAvailableByProduct($idProducto) <= 0;
+
+            if ($esUnica && $agotado) {
+                $producto = new Product($idProducto);
+                if ($producto->active) {
+                    $producto->toggleStatus();
+                }
+            }
+        }
     }
 
     /** Idempotente: si el estado ya existe de una instalación anterior, lo reutiliza. */
