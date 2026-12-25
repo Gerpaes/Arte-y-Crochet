@@ -46,6 +46,27 @@ class AvisoPedido
         return $enviado;
     }
 
+    /** Espera un minuto antes de reintentar, para no duplicar un aviso que se está enviando ahora. */
+    public static function reenviarPendientes(): array
+    {
+        $filas = Db::getInstance()->executeS(
+            'SELECT `id_order` FROM `' . self::TABLA . '`
+             WHERE `enviado` IS NULL AND `creado` < NOW() - INTERVAL 1 MINUTE
+             ORDER BY `creado` LIMIT 20',
+            true,
+            false
+        ) ?: [];
+
+        $resultado = ['enviados' => 0, 'pendientes' => 0];
+        foreach ($filas as $fila) {
+            $pedido = new Order((int) $fila['id_order']);
+            $enviado = Validate::isLoadedObject($pedido) && self::enviar($pedido);
+            ++$resultado[$enviado ? 'enviados' : 'pendientes'];
+        }
+
+        return $resultado;
+    }
+
     private static function datosPedido(Order $pedido): array
     {
         $direccion = new Address((int) $pedido->id_address_delivery);
