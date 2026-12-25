@@ -72,3 +72,15 @@
   background-color: #5a4a42;
   color: #fff;
 }
+
+/* Botón «Pedir uno personalizado» (#6) */
+.btn-personalizado {
+  border: 1px solid #8a3f57;
+  background-color: #fff;
+  color: #8a3f57;
+}
+.btn-personalizado:hover,
+.btn-personalizado:focus-visible {
+  background-color: #8a3f57;
+  color: #fff;
+}
