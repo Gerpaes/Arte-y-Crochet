@@ -48,14 +48,25 @@ class PagoAcordado extends PaymentModule
             ->setModuleName($this->name)
             ->setCallToActionText('Acordar el pago con la tienda')
             ->setAction($this->context->link->getModuleLink($this->name, 'validation', [], true))
-            ->setAdditionalInformation('<p>No pagas nada ahora. Te escribiremos por WhatsApp para acordar el pago y la entrega.</p>');
+            ->setAdditionalInformation('<p>No pagas nada ahora. Te escribiremos por WhatsApp para acordar el pago y la entrega. Si hay gastos de envío, te los diremos antes.</p>');
 
         return [$opcion];
     }
 
     public function hookDisplayPaymentReturn(array $params): string
     {
-        return ''; // Paso 5
+        $pedido = $params['order'] ?? null;
+        if (!$this->active || !Validate::isLoadedObject($pedido)) {
+            return '';
+        }
+
+        $direccion = new Address((int) $pedido->id_address_delivery);
+        $this->context->smarty->assign([
+            'referencia' => $pedido->reference,
+            'telefono' => $direccion->phone ?: $direccion->phone_mobile,
+        ]);
+
+        return $this->fetch('module:pagoacordado/views/templates/hook/payment_return.tpl');
     }
 
     /** Idempotente: si el estado ya existe de una instalación anterior, lo reutiliza. */
