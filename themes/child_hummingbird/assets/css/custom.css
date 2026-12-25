@@ -66,3 +66,9 @@
 .footer__main a {
   color: var(--ac-mostaza);
 }
+
+/* Etiqueta «Agotado» de los productos reservables (#5) */
+.product-flags .badge-agotado {
+  background-color: #5a4a42;
+  color: #fff;
+}
