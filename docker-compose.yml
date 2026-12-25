@@ -33,6 +33,7 @@ services:
       - html_data:/var/www/html
       - ./themes/child_hummingbird:/var/www/html/themes/child_hummingbird
       - ./modules/monitoringimage:/var/www/html/modules/monitoringimage
+      - ./modules/pagoacordado:/var/www/html/modules/pagoacordado
     networks:
       proxy:
         aliases:
