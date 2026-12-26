@@ -28,7 +28,7 @@ services:
       PS_SSL_ENABLED: 0
       PS_SSL_ENABLED_EVERYWHERE: 0
     ports:
-      - "8085:80"
+      - "127.0.0.1:8085:80"
     volumes:
       - html_data:/var/www/html
       - ./themes/child_hummingbird:/var/www/html/themes/child_hummingbird
@@ -48,7 +48,7 @@ services:
     environment:
       PMA_HOSTS: prestashop-mysql,mysql_wp
     ports:
-      - "8081:80"
+      - "127.0.0.1:8081:80"
     networks:
       - proxy
 volumes:
