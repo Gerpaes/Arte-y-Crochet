@@ -1,0 +1,12 @@
+[Unit]
+Description=Copia de seguridad de Arte y Crochet
+Wants=network-online.target
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=gerpaes
+Nice=10
+# Margen para que MySQL arranque si la copia salta al encender el PC.
+ExecStartPre=/bin/sleep 90
+ExecStart=/bin/bash /home/gerpaes/apps/personal/prestashop/scripts/copia-diaria.sh
