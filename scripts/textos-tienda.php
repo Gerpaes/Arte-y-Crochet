@@ -15,8 +15,8 @@ const MENSAJES = [
     3 => ['Hecho a mano', 'Cada pieza se teje a crochet, una a una.'],
 ];
 
-const PORTADA = '<h2>Crochet hecho a mano</h2>
-<p>Llaveros, muñecos y bolsos tejidos uno a uno. ¿Ves algo agotado o lo quieres en otro color? Haz tu pedido y cuéntanoslo en el comentario: lo hablamos por WhatsApp.</p>';
+const PORTADA = '<h2>Detrás de cada pieza</h2>
+<p>Me llamo Norma y tejo cada pieza a mano en Barcelona. No hay dos iguales: cada una lleva sus horas, su ovillo y sus pequeñas diferencias.</p>';
 
 $db = Db::getInstance();
 $ok = Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', MENU);
