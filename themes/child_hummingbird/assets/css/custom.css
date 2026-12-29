@@ -87,3 +87,28 @@
   background-color: #8a3f57;
   color: #fff;
 }
+
+/* --- Portada --- */
+.inicio-seccion { padding-block: 2.5rem; }
+.inicio-seccion h2 { margin-bottom: 1.25rem; }
+.inicio-presentacion,
+.inicio-idea { text-align: center; }
+.inicio-presentacion p,
+.inicio-idea p { max-width: 38rem; margin: 0 auto 1.5rem; }
+.inicio-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.inicio-categorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.inicio-categoria { color: var(--ac-texto); font-size: 1.35rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.inicio-categoria img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 0.6rem; border-radius: 0.5rem; }
+.inicio-categoria:hover,
+.inicio-categoria:focus-visible { color: var(--ac-rosa-oscuro); text-decoration: underline; }
+.inicio-como { background-color: var(--ac-crema); }
+.inicio-pasos { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.inicio-pasos li { counter-increment: paso; padding-top: 1rem; border-top: 3px solid var(--ac-rosa-boton); }
+.inicio-pasos h3 { margin-bottom: 0.35rem; font-size: 1.2rem; }
+.inicio-pasos h3::before { content: counter(paso) ". "; }
+.inicio-pasos p { margin: 0; }
+@media (min-width: 768px) {
+  .inicio-seccion { padding-block: 3.5rem; }
+  .inicio-categorias { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  .inicio-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+}
