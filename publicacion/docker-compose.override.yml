@@ -1,0 +1,7 @@
+# Lo activa scripts/publicar.sh copiándolo a la raíz del proyecto.
+services:
+  prestashop:
+    environment:
+      PS_DEV_MODE: "0"
+    volumes:
+      - ./publicacion/apache.conf:/etc/apache2/sites-available/000-default.conf:ro

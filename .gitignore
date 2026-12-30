@@ -9,4 +9,4 @@ themes/*/assets/cache/
 .claude/settings.local.json
 backup-*
 themes/child_hummingbird/modules/*/mails/
-docker-compose.override.yml
+/docker-compose.override.yml

@@ -34,6 +34,7 @@ probar() {
   comprobar 'restos de prestashop.local' 0 "$(curl -s -H "$h" $t/ | grep -c 'prestashop\.local')"
   comprobar 'enlaces sin HTTPS'          0 "$(curl -s -H "$h" $t/ | grep -c 'http://arteycrochet\.com')"
   comprobar 'API cerrada al público'     403 "$(codigo -H "$h" $t/api/products)"
+  comprobar 'API de administración'      403 "$(codigo -H "$h" $t/admin-api/)"
   comprobar 'API para el bot'            401 "$(dentro http://prestashop.local/api/products)"
   comprobar 'reenvío de pedidos'         403 "$(dentro -X POST 'http://prestashop.local/index.php?fc=module&module=pagoacordado&controller=pendientes')"
   comprobar 'reenvío de personalizados'  403 "$(dentro -X POST 'http://prestashop.local/index.php?fc=module&module=pedidopersonalizado&controller=pendientes')"
