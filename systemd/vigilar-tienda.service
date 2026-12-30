@@ -1,0 +1,8 @@
+[Unit]
+Description=Comprueba que arteycrochet.com responde
+
+[Service]
+Type=oneshot
+User=gerpaes
+ExecStart=/home/gerpaes/apps/personal/prestashop/scripts/vigilar-tienda.sh
+TimeoutStartSec=150
