@@ -112,3 +112,15 @@
   .inicio-categorias { grid-template-columns: repeat(var(--columnas, 4), minmax(0, 1fr)); gap: 1.5rem; }
   .inicio-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 }
+
+/* Botones con borde («Ver más detalles»): en rosa, no en el azul de fábrica */
+.btn-outline-primary {
+  --bs-btn-color: var(--ac-rosa-oscuro);
+  --bs-btn-border-color: var(--ac-rosa-oscuro);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--ac-rosa-oscuro);
+  --bs-btn-hover-border-color: var(--ac-rosa-oscuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--ac-rosa-oscuro);
+  --bs-btn-active-border-color: var(--ac-rosa-oscuro);
+}
