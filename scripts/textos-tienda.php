@@ -19,7 +19,7 @@ const PORTADA = '<h2>Detrás de cada pieza</h2>
 <p>Me llamo Norma y tejo cada pieza a mano en Barcelona. No hay dos iguales: cada una lleva sus horas, su ovillo y sus pequeñas diferencias.</p>';
 
 $db = Db::getInstance();
-$ok = Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', MENU);
+$ok = Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', 'CAT11,CAT3,CAT10' . (Configuration::get('AYC_TEMPORADA') ? ',CAT14' : ''));
 
 foreach (MENSAJES as $id => [$titulo, $descripcion]) {
     $ok = $db->update(

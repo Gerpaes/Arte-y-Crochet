@@ -109,6 +109,6 @@
 .inicio-pasos p { margin: 0; }
 @media (min-width: 768px) {
   .inicio-seccion { padding-block: 3.5rem; }
-  .inicio-categorias { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  .inicio-categorias { grid-template-columns: repeat(var(--columnas, 4), minmax(0, 1fr)); gap: 1.5rem; }
   .inicio-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 }

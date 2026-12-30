@@ -1,6 +1,6 @@
 <?php
 // Crea las fotos de categoría de la portada (4:5) a partir de fotos de producto. Cambia el número de foto y repite.
-$fotos = ['llaveros' => 59, 'munecos' => 56, 'bolsos' => 36, 'navidad' => 35];
+$fotos = ['llaveros' => 59, 'munecos' => 56, 'bolsos' => 36];
 foreach ($fotos as $nombre => $id) {
     $origen = imagecreatefromstring(file_get_contents('/var/www/html/img/p/' . implode('/', str_split((string) $id)) . "/$id.jpg"));
     [$w, $h] = [imagesx($origen), imagesy($origen)];

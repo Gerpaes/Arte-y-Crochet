@@ -6,9 +6,13 @@
   {$categorias = [
     ['id' => 11, 'nombre' => 'Llaveros', 'foto' => 'llaveros'],
     ['id' => 3, 'nombre' => 'Muñecos y peluches', 'foto' => 'munecos'],
-    ['id' => 10, 'nombre' => 'Bolsos', 'foto' => 'bolsos'],
-    ['id' => 14, 'nombre' => 'Navidad', 'foto' => 'navidad']
+    ['id' => 10, 'nombre' => 'Bolsos', 'foto' => 'bolsos']
   ]}
+  {* Categoría de temporada: se cambia con scripts/temporada.sh *}
+  {$temporada = Configuration::get('AYC_TEMPORADA')}
+  {if $temporada}
+    {$categorias[] = ['id' => 14, 'nombre' => $temporada, 'foto' => 'temporada']}
+  {/if}
 
   {hook h='displayHome' mod='ps_imageslider'}
 
@@ -23,10 +27,10 @@
 
   <section class="inicio-seccion container">
     <h2>¿Qué buscas?</h2>
-    <div class="inicio-categorias">
+    <div class="inicio-categorias" style="--columnas: {$categorias|count}">
       {foreach $categorias as $categoria}
         <a class="inicio-categoria" href="{url entity='category' id=$categoria.id}">
-          <img src="{$urls.base_url}themes/child_hummingbird/assets/img/inicio/{$categoria.foto}.webp" width="800" height="1000" alt="" loading="lazy">
+          <img src="{$urls.base_url}themes/child_hummingbird/assets/img/inicio/{$categoria.foto}.webp?v={$categoria.nombre|escape:'url'}" width="800" height="1000" alt="" loading="lazy">
           {$categoria.nombre}
         </a>
       {/foreach}
