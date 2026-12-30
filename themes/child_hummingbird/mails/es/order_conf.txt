@@ -1,0 +1,20 @@
+¡Hola, {firstname}! Hemos recibido tu pedido.
+
+TODAVÍA NO TIENES QUE PAGAR NADA. Te escribiremos por WhatsApp para acordar contigo la forma de pago y la entrega.
+
+El precio del envío no está incluido. Te lo diremos antes de que pagues, y hasta entonces puedes cancelar el pedido sin coste.
+
+Tu pedido {order_name}, realizado el {date}
+{products_txt}
+
+Envío: a convenir
+Total sin envío: {total_products} (impuestos incluidos)
+
+Los datos que nos has dado
+{delivery_block_txt}
+
+Tienes 14 días desde que recibes el pedido para devolverlo, salvo las piezas hechas a tu medida. Términos y condiciones: {shop_url}content/3-terminos-y-condiciones-de-uso
+
+¿Tienes alguna duda? Responde a este correo y te ayudamos.
+
+{shop_name}

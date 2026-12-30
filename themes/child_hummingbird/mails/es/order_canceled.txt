@@ -1,0 +1,8 @@
+Hola, {firstname}:
+
+Tu pedido {order_name} está cancelado. No tienes que hacer nada más.
+Si ya habías pagado algo, te escribiremos para devolvértelo.
+
+¿Tienes alguna duda? Responde a este correo y te ayudamos.
+
+{shop_name}

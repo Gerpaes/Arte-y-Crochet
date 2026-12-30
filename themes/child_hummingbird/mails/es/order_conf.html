@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemos recibido tu pedido</title>
+</head>
+<body style="margin:0;padding:0;background-color:#fdf6ee;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#fdf6ee;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#ffffff;">
+<tr><td align="center" style="padding:28px 24px 8px;"><a href="{shop_url}"><img src="{shop_logo}" alt="{shop_name}" width="150" style="display:block;border:0;height:auto;"></a></td></tr>
+<tr><td style="padding:16px 28px 32px;font-family:Arial,Helvetica,sans-serif;color:#4a3b3f;font-size:16px;line-height:1.55;">
+<h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;color:#4a3b3f;">¡Hola, {firstname}! Hemos recibido tu pedido</h1>
+<p style="margin:0 0 12px;"><strong>Todavía no tienes que pagar nada.</strong> Te escribiremos por WhatsApp para acordar contigo la forma de pago y la entrega.</p>
+<p style="margin:0 0 24px;">El precio del envío no está incluido. Te lo diremos antes de que pagues, y hasta entonces puedes cancelar el pedido sin coste.</p>
+<h2 style="margin:0 0 6px;font-size:18px;color:#4a3b3f;">Tu pedido {order_name}</h2>
+<p style="margin:0 0 12px;font-size:14px;">Realizado el {date}</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:16px;color:#4a3b3f;">
+{products}
+<tr><td style="padding:10px 0;border-top:1px solid #e6d9d2;">Envío</td><td align="right" style="padding:10px 0;border-top:1px solid #e6d9d2;">A convenir</td></tr>
+<tr><td style="padding:12px 0;border-top:2px solid #e48fa8;"><strong>Total sin envío</strong></td><td align="right" style="padding:12px 0;border-top:2px solid #e48fa8;white-space:nowrap;"><strong>{total_products}</strong></td></tr>
+</table>
+<p style="margin:4px 0 24px;font-size:14px;">Impuestos incluidos.</p>
+<h2 style="margin:0 0 6px;font-size:18px;color:#4a3b3f;">Los datos que nos has dado</h2>
+<p style="margin:0 0 24px;">{delivery_block_html}</p>
+<p style="margin:0;font-size:14px;">Tienes 14 días desde que recibes el pedido para devolverlo, salvo las piezas hechas a tu medida. Lo explicamos en los <a href="{shop_url}content/3-terminos-y-condiciones-de-uso" style="color:#a8325a;">términos y condiciones</a>.</p>
+<p style="margin:28px 0 0;">¿Tienes alguna duda? Responde a este correo y te ayudamos.</p>
+<p style="margin:12px 0 0;">Un abrazo,<br>{shop_name}</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
