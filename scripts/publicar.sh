@@ -31,6 +31,7 @@ probar() {
   comprobar 'privacidad (la de Google)'  200 "$(codigo -H "$h" $t/content/6-politica-de-privacidad)"
   comprobar 'pedir personalizado'        200 "$(codigo -H "$h" $t/pedir-personalizado)"
   comprobar 'www lleva a la principal'   https://arteycrochet.com/ "$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: www.arteycrochet.com' $t/)"
+  comprobar 'www conserva la ruta'       https://arteycrochet.com/panel "$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: www.arteycrochet.com' $t/panel)"
   comprobar 'restos de prestashop.local' 0 "$(curl -s -H "$h" $t/ | grep -c 'prestashop\.local')"
   comprobar 'enlaces sin HTTPS'          0 "$(curl -s -H "$h" $t/ | grep -c 'http://arteycrochet\.com')"
   comprobar 'API cerrada al público'     403 "$(codigo -H "$h" $t/api/products)"
